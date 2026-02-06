@@ -1,0 +1,76 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+	<title>HiWer</title>
+	<meta charset="utf-8" />
+	<meta name="description" content="是Yy鸭～（以技术向博文为主，生活向博文为辅）">
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+	<link rel="stylesheet" href="main.css" />
+	<!--<link href="https://cdn.bootcss.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">-->
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"
+		media="none" onload="if(media!='all')media='all'">
+
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-C384T32GP9"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag() { dataLayer.push(arguments); }
+		gtag('js', new Date());
+
+		gtag('config', 'G-C384T32GP9');
+	</script>
+</head>
+
+<body class="is-preload">
+	<!-- Header -->
+	<header id="header">
+		<!--<h1>HiWer</h1>-->
+		<br><br><br><br><br><br><br><br><br><br>
+		<!--换行x10-->
+		<h5>Internet factory workers</h5>
+		<!-- YOUR IP:
+		<script src="https://pv.sohu.com/cityjson?ie=utf-8"></script>
+		<script type="text/javascript">
+			document.write(returnCitySN["cip"] + ' ' + returnCitySN["cname"])</script> -->
+		<p id="hitokoto_text">em...</p>
+		<p><a href="https://blog.isyyo.com" target="_blank">博客</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a
+				href="https://status.isyyo.com/" target="_blank">节点监控</a></p>
+	</header>
+	<footer id="footer">
+		<ul class="icons">
+			<!--<li><a href="http://wpa.qq.com/msgrd?v=3&amp;uin=1163635725&amp;site=qq&amp;menu=yes"-->
+			<!--		class="fa fa-qq fa-2x"><span class="label"></span></a></li>-->
+			<!--<li><a href="mailto:i@hiwer.cn" class="fa fa-envelope-o fa-2x"><span class="label"></span></a></li>-->
+		</ul>
+		<ul class="copyright">
+			<!-- <li>&copy; 2020Flat &  ICP 19041912</li><br> -->
+			<span class="badge-subject">Copyright</span><span class="badge-value bg-blue"> © 2019 - <span
+					id="year"></span> <a href="https://isyyo.com">HiWer</a></span>
+		</ul>
+	</footer>
+	<!-- Scripts -->
+	<script src="main.js"></script>
+	<script>
+		var xhr = new XMLHttpRequest();
+		xhr.open('get', 'https://v1.hitokoto.cn');
+		xhr.onreadystatechange = function () {
+			if (xhr.readyState === 4) {
+				var data = JSON.parse(xhr.responseText);
+				var hitokoto = document.getElementById('hitokoto_text');
+				hitokoto.href = 'https://v1.hitokoto.cn/?uuid=' + data.uuid
+				hitokoto.innerText = data.hitokoto;
+			}
+		}
+		xhr.send();
+	</script>
+	<script>
+		var date = new Date();
+		var thisYear = date.getFullYear();
+		var year = document.getElementById('year');
+		year.innerText = thisYear;
+	</script>
+</body>
+
+</html>
